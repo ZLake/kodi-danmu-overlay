@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.7 — unreleased preview
+## 0.2.7 — 2026-12-28 · preview
 - Fix: opening or dismissing the playback OSD or Danmu quick menu no longer freezes the overlay or holds the video clock. Only actual playback pause freezes active comments; existing seek and buffering handling is unchanged.
 - Add continuous-service regression coverage for OSD and quick-menu transitions, actual pause/resume with and without a menu, and live playback-clock synchronization.
 - Android TV targeted acceptance: 1,917 scheduled comments; OSD/quick-menu motion, actual pause (12 visible comments, pixel-identical upper third), resume and menu dismissal verified.
