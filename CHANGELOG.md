@@ -1,11 +1,11 @@
 # Changelog
 
-## 0.2.6 — unreleased preview
+## 0.2.6 — 2026-12-28 · first public preview
 - Separate playback opening, AV-start and hard end callbacks; invalidate old jobs before reading Kodi metadata or paths. Preserve previous-item guard through temporary empty paths, path/read errors and single not-playing observations.
 - Verify stable media identity (type, Kodi ID plus coherent series/season/episode or movie title/year), not mutable episode titles or file names. Require stable metadata, raw path and callback epoch before committing; low-rate local metadata polling detects silent same-URL changes.
 - Allow confirmed same-item provisional plugin-to-stream handoffs, including blank gaps; require advancing playback clock for persistent plugin URLs. Ambiguous transitions remain fail-closed with an explicit off/on retry.
 - Persist original and patched file hashes with patch revision and target in a bounded rollback manifest. Verify current and older preview patches byte-for-byte; refuse unknown, corrupted or concurrently edited files. Restore before upgrading or changing skin.
-- Independent offline regression and real-device acceptance of this candidate are distinct; 0.2.5 hardware results remain historical.
+- Independent offline regression and real-device acceptance are distinct; 0.2.5 hardware results remain historical. GitHub CI passed on Python 3.8, 3.10, 3.12 and 3.13.
 
 ## 0.2.5 — unreleased preview
 - Delay first overlay submission until the playback identity is stable for 1.5 seconds, and re-read metadata immediately before submission. This covers actual movie playback entering fullscreen before its final stream URL.

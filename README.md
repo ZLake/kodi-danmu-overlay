@@ -2,7 +2,7 @@
 
 An independent native Kodi danmaku overlay for a user-configured, dandanplay-compatible Danmu API. It does not set, replace, or disable the video subtitle track, alter audio/video playback, or obtain media. See [中文说明](README.zh-CN.md).
 
-**v0.2.6 is an unreleased candidate; offline regression and limited real-device Android TV acceptance have passed. Other devices/skins and public CI remain unverified.**
+**v0.2.6 is the first public preview. Offline CI has passed on Python 3.8, 3.10, 3.12 and 3.13 (119 passed and 1 optional test skipped per version), as has limited Android TV acceptance. Other devices and skins remain unverified.**
 
 ## Features
 - Native Kodi GUI animation, bounded label pool and precomputed collision/density scheduling. No Python video-frame drawing or native binary dependencies.
@@ -15,7 +15,7 @@ An independent native Kodi danmaku overlay for a user-configured, dandanplay-com
 Python 3 Kodi addon API (`xbmc.python >= 3.0.0`); a user-operated or authorized compatible Danmu API that supports `/api/v2/match`, `/api/v2/search/episodes`, `/api/v2/comment/{episodeId}`. Use trusted, authorized services and media. Preview tested on a limited Kodi configuration; broad platform and version compatibility is not yet established. The reason for releasing the source is to enable users with different Kodi versions, devices, skins and API deployments to validate and improve compatibility together. A common [report template](CONTRIBUTING.md) covers environment and reproducible metrics. A skin must provide usable font aliases and allow native overlay controls. Fonts are selected from the active skin when available; fallback uses a common alias. Missing glyphs depend on installed skin fonts.
 
 ## Install and configure
-If you do not have a compatible API service, see the [LogVar Docker deployment example](docs/DEPLOY.md). Install the ZIP from Kodi's add-on manager. Open the add-on settings, provide the API base URL (including the deployment-specific path token if needed), then enable the service. It is disabled by default and includes no configured service or credentials.
+If you do not have a compatible API service, see the [LogVar Docker deployment example](docs/DEPLOY.md). Download the installable ZIP from [GitHub Releases](https://github.com/ZLake/kodi-danmu-overlay/releases), then install it from Kodi's add-on manager. Open the add-on settings, provide the API base URL (including the deployment-specific path token if needed), then enable the service. It is disabled by default and includes no configured service or credentials.
 - Example only: `http://192.0.2.10:9321/example-token` (reserved documentation address; not a live host).
 - Numeric IPv4 and IPv6 addresses are accepted by default; DNS hostnames are advanced opt-in, because OS DNS resolution may not honor socket cancellation. Use HTTPS when crossing untrusted networks; TLS certificates are verified. Redirects and URL userinfo/query credentials are rejected.
 - Only the media title/basename/season/episode information required for matching is sent to the configured API. No full playback URL, token from media URLs, telemetry, or account configuration is exported. The API base URL is stored by Kodi in the private add-on profile; do not publish this profile or logs. As with other local Kodi settings, a path token is not encrypted by the add-on.
@@ -53,4 +53,4 @@ Host tests use synthetic comments and mock GUI/network helpers. They validate co
 - [CommentCoreLibrary](https://github.com/jabbany/CommentCoreLibrary): actual compatibility test fixtures and format documentation; fixtures are not redistributed.
 
 ## License and upstream
-MIT license as recorded in the add-on; retained upstream notice and references are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Preview; publication name/ownership to be confirmed before public release.
+MIT license as recorded in the add-on; retained upstream notice and references are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Maintained by [ZLake](https://github.com/ZLake). The original upstream copyright notice is retained.
