@@ -13,9 +13,10 @@ from dataclasses import replace
 BASE=Path(__file__).resolve().parents[1]/"service.danmu.overlay"
 
 
-def drive(scenario):
+def drive(scenario, playback_ticks=None):
     t=[0.0]; player=[None]; transition=[False]; blank=[False]; fault=[False]; opened=[False]
     metadata_calls=[]; ticks=[]; clears=[]; states=[]; starts=[]
+    pause_state=[False]
     sys.path.insert(0,str(BASE/"resources/lib"))
     from resolver import Media
     A=Media("Series","A","",1,1,"",item_id=44)
@@ -30,6 +31,11 @@ def drive(scenario):
                 transition[0]=True;blank[0]=scenario not in ("silent","epoch_race","hard_same","hard_handoff","hard_io_error","reused_id","hard_false")
                 if scenario in ("hard_same","hard_handoff","hard_io_error","hard_false"):player[0].onPlayBackStarted();player[0].onAVStarted()
                 elif scenario not in ("missing","silent","epoch_race","reused_id"):player[0].onAVStarted()
+            if scenario=="osd_playback":
+                actual_pause=6<=t[0]<8 or 10.5<=t[0]<11.5
+                if actual_pause!=pause_state[0]:
+                    pause_state[0]=actual_pause
+                    (player[0].onPlayBackPaused if actual_pause else player[0].onPlayBackResumed)()
             if scenario=="opening_wait" and t[0]>=4 and not fault[0]:
                 fault[0]=True;player[0].onAVStarted()
             return self.abortRequested()
@@ -54,6 +60,8 @@ def drive(scenario):
         def getTime(self):
             if scenario=="transient" and t[0]>=3 and not fault[0]:
                 fault[0]=True;raise RuntimeError("transient player read")
+            if scenario=="osd_playback":
+                return t[0]-min(max(t[0]-6,0),2)-min(max(t[0]-10.5,0),1)
             return 0.0 if scenario=="plugin_no_clock" else t[0] if not transition[0] else t[0]-3
     class Controller:
         def __init__(self):
@@ -65,10 +73,21 @@ def drive(scenario):
             clears.append((round(t[0],2),label(self.media)))
             self.media=None;self.status="idle"
         def close(self):self.end()
-        def tick(self,*args,**kw):ticks.append((round(t[0],2),label(self.media)))
+        def tick(self,*args,**kw):
+            ticks.append((round(t[0],2),label(self.media)))
+            if playback_ticks is not None:
+                media_time, wall, running, visible = args
+                playback_ticks.append((round(wall,2),media_time,running,visible,kw.get("paused",False),kw.get("resync",False)))
     xbmc=types.SimpleNamespace(Player=Player,Monitor=Monitor,LOGINFO=1,LOGWARNING=2,
-                                log=lambda *_:None,getCondVisibility=lambda *_:False)
-    xbmcgui=types.SimpleNamespace(getCurrentWindowDialogId=lambda:0,Window=lambda _:types.SimpleNamespace(setProperty=lambda k,v:states.append(v)))
+                                log=lambda *_:None,getCondVisibility=lambda cond:scenario=="osd_playback" and cond=="Player.Paused" and pause_state[0])
+    def current_dialog():
+        if scenario=="osd_playback" and 3<=t[0]<10:
+            return 12901 if t[0]<5 else 13000
+        return 0
+    xbmcgui=types.SimpleNamespace(
+        getCurrentWindowId=lambda:12005 if scenario!="provisional" or t[0]>=1.3 else 10000,
+        getCurrentWindowDialogId=current_dialog,
+        Window=lambda _:types.SimpleNamespace(setProperty=lambda k,v:states.append(v),getProperty=lambda k:"1" if k=="danmu.overlay.quick" else ""))
     addon=types.SimpleNamespace(getSetting=lambda k:{"enabled":"true","api_url":"dummy"}.get(k,""))
     with patch.dict(sys.modules,dict(xbmc=xbmc,xbmcaddon=types.SimpleNamespace(Addon=lambda *_:addon),
                                      xbmcgui=xbmcgui,xbmcvfs=types.SimpleNamespace())):
@@ -93,7 +112,6 @@ def drive(scenario):
         subject.time=types.SimpleNamespace(monotonic=lambda:t[0])
         subject.active_font_profile=lambda:None
         subject.make_controller=lambda *_:Controller()
-        subject.fullscreen_state=lambda:(scenario!="provisional" or t[0]>=1.3,False)
         subject.dimensions=lambda:(1920,1080)
         subject.current_media=meta
         subject.run()
@@ -101,6 +119,21 @@ def drive(scenario):
 
 
 class RealServiceLifecycleTests(unittest.TestCase):
+    def test_osd_does_not_pause_playing_overlay(self):
+        playback=[]
+        drive("osd_playback", playback)
+        # OSD open while playing; true pause while it remains open; resume
+        # with OSD still open; finally dismiss it. Avoid boundary rounding.
+        for lo,hi,paused in ((3.2,4.8,False),(5.2,5.8,False),(6.2,7.8,True),(8.2,9.8,False),(10.1,10.45,False),(10.65,11.35,True),(11.65,11.95,False)):
+            rows=[row for row in playback if lo<=row[0]<hi]
+            self.assertGreater(len(rows),2)
+            for wall,clock,running,visible,frozen,resync in rows:
+                self.assertTrue(visible)
+                self.assertEqual(frozen,paused,(wall,clock))
+                self.assertEqual(running,not paused)
+                self.assertFalse(resync)
+                self.assertAlmostEqual(clock,wall-min(max(wall-6,0),2)-min(max(wall-10.5,0),1),delta=.02)
+
     def test_same_url_replace_temporary_empty_url(self):
         _,ticks,clears,starts,states=drive("replace")
         self.assertTrue(any(t<3 and m=="A" for t,m in ticks))

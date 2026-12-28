@@ -81,7 +81,7 @@ class OSDControllerTests(unittest.TestCase):
     def tearDown(self):
         self.ctrl.close()
 
-    def test_osd_freeze_and_style_change(self):
+    def test_paused_style_change_while_osd_open(self):
         from controller import Style
         self.ctrl.begin(self.media,self.layout,self.style);self.ready()
         for i in range(1,31):
@@ -102,7 +102,7 @@ class OSDControllerTests(unittest.TestCase):
         self.assertEqual(self.ctrl.renderer.pool[0].style["textColor"],"0x80FFFFFF")
         self.ctrl.close()
 
-    def test_close_osd_reframes_at_current_video_time(self):
+    def test_explicit_resync_reframes_at_current_video_time(self):
         self.ctrl.begin(self.media,self.layout,self.style);self.ready()
         for i in range(1,31):
             self.ctrl.tick(i*.05,i*.05)
