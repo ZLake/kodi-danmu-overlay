@@ -6,7 +6,8 @@ permissions:
   contents: read
 jobs:
   unit-tests:
-    runs-on: ubuntu-latest
+    # Python 3.8 has no prebuilt interpreter for Ubuntu 26.04.
+    runs-on: ${{ matrix.python == '3.8' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
