@@ -1,0 +1,165 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window type="dialog">
+  <defaultcontrol always="true">410</defaultcontrol>
+  <controls>
+    <control type="image">
+      <left>1330</left>
+      <top>385</top>
+      <width>530</width>
+      <height>492</height>
+      <texture>solid.png</texture>
+      <colordiffuse>E820242C</colordiffuse>
+    </control>
+    <control type="label">
+      <left>1360</left>
+      <top>400</top>
+      <width>470</width>
+      <height>50</height>
+      <font>font13</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <label>$ADDON[service.danmu.overlay 32400]</label>
+    </control>
+    <control type="label">
+      <left>1360</left>
+      <top>454</top>
+      <width>470</width>
+      <height>34</height>
+      <font>font13</font>
+      <textcolor>FFB5BEC9</textcolor>
+      <label>$ADDON[service.danmu.overlay 32402]</label>
+    </control>
+    <control type="button" id="410">
+      <left>1350</left>
+      <top>495</top>
+      <width>490</width>
+      <height>47</height>
+      <font>font13</font>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>18</textoffsetx>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label />
+      <onup>419</onup>
+      <ondown>411</ondown>
+      <onleft>410</onleft>
+      <onright>410</onright>
+      <texturefocus colordiffuse="FF447499">solid.png</texturefocus>
+      <texturenofocus colordiffuse="0020242C">solid.png</texturenofocus>
+    </control>
+    <control type="button" id="411">
+      <left>1350</left>
+      <top>546</top>
+      <width>490</width>
+      <height>47</height>
+      <font>font13</font>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>18</textoffsetx>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label />
+      <onup>410</onup>
+      <ondown>412</ondown>
+      <onleft>411</onleft>
+      <onright>411</onright>
+      <texturefocus colordiffuse="FF447499">solid.png</texturefocus>
+      <texturenofocus colordiffuse="0020242C">solid.png</texturenofocus>
+    </control>
+    <control type="button" id="412">
+      <left>1350</left>
+      <top>597</top>
+      <width>490</width>
+      <height>47</height>
+      <font>font13</font>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>18</textoffsetx>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label />
+      <onup>411</onup>
+      <ondown>413</ondown>
+      <onleft>412</onleft>
+      <onright>412</onright>
+      <texturefocus colordiffuse="FF447499">solid.png</texturefocus>
+      <texturenofocus colordiffuse="0020242C">solid.png</texturenofocus>
+    </control>
+    <control type="button" id="413">
+      <left>1350</left>
+      <top>648</top>
+      <width>490</width>
+      <height>47</height>
+      <font>font13</font>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>18</textoffsetx>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label />
+      <onup>412</onup>
+      <ondown>414</ondown>
+      <onleft>413</onleft>
+      <onright>413</onright>
+      <texturefocus colordiffuse="FF447499">solid.png</texturefocus>
+      <texturenofocus colordiffuse="0020242C">solid.png</texturenofocus>
+    </control>
+    <control type="button" id="414">
+      <left>1350</left>
+      <top>699</top>
+      <width>490</width>
+      <height>47</height>
+      <font>font13</font>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>18</textoffsetx>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label />
+      <onup>413</onup>
+      <ondown>415</ondown>
+      <onleft>414</onleft>
+      <onright>414</onright>
+      <texturefocus colordiffuse="FF447499">solid.png</texturefocus>
+      <texturenofocus colordiffuse="0020242C">solid.png</texturenofocus>
+    </control>
+    <control type="button" id="415">
+      <left>1350</left>
+      <top>750</top>
+      <width>490</width>
+      <height>47</height>
+      <font>font13</font>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>18</textoffsetx>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label />
+      <onup>414</onup>
+      <ondown>419</ondown>
+      <onleft>415</onleft>
+      <onright>415</onright>
+      <texturefocus colordiffuse="FF447499">solid.png</texturefocus>
+      <texturenofocus colordiffuse="0020242C">solid.png</texturenofocus>
+    </control>
+    <control type="button" id="419">
+      <left>1350</left>
+      <top>801</top>
+      <width>490</width>
+      <height>47</height>
+      <font>font13</font>
+      <align>left</align>
+      <aligny>center</aligny>
+      <textoffsetx>18</textoffsetx>
+      <textcolor>FFFFFFFF</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label>$ADDON[service.danmu.overlay 32403]</label>
+      <onup>415</onup>
+      <ondown>410</ondown>
+      <onleft>419</onleft>
+      <onright>419</onright>
+      <texturefocus colordiffuse="FF447499">solid.png</texturefocus>
+      <texturenofocus colordiffuse="0020242C">solid.png</texturenofocus>
+    </control>
+  </controls>
+</window>

@@ -1,0 +1,39 @@
+name: Compatibility / performance report
+description: Report results on your Kodi device, API and playback environment.
+title: "[Compatibility]: "
+body:
+  - type: textarea
+    id: device
+    attributes:
+      label: Device & Kodi
+      description: Addon version/commit, OS, architecture/model, CPU/RAM if known, Kodi build and skin/version.
+    validations:
+      required: true
+  - type: textarea
+    id: backend
+    attributes:
+      label: Danmaku API & media server
+      description: API project/version, local or remote, Docker if applicable, cache status; media server/version, NAS CPU/RAM/storage, network type and measured throughput if known. Do not include addresses or tokens.
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Media & danmaku workload
+      description: Direct play or transcode, resolution, codec, fps, HDR, average/peak bitrate, test duration, comment count/types, font, opacity, density, area and crossing time.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Steps and results
+      description: Reproduction steps, expected/actual behavior, off/on/off results on the same clip, dropped/skipped frames, buffering, CPU if measured; clearly distinguish measured vs not verified.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy and sample rights
+      options:
+        - label: I removed IPs, tokens, credentials, private paths, viewing history and device identifiers; any shared evidence is necessary and authorized.
+          required: true

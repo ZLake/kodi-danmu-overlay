@@ -1,0 +1,23 @@
+name: Bug report / 问题反馈
+description: Report an independently reproducible problem
+body:
+  - type: textarea
+    attributes:
+      label: Expected and actual behavior / 预期与实际表现
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce / 复现步骤
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Environment / 环境
+      description: Kodi, addon version, OS, hardware, skin, media mode, API implementation/version; remove credentials and private paths.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Sanitized errors and measurements / 脱敏错误与指标
+      description: Never attach credentials, media URLs, account settings or personal data.

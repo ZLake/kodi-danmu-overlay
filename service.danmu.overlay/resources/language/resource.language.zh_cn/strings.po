@@ -1,0 +1,357 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_cn\n"
+
+msgctxt "#32000"
+msgid "Connection"
+msgstr "连接设置"
+
+msgctxt "#32001"
+msgid "Enable independent overlay"
+msgstr "启用独立弹幕"
+
+msgctxt "#32002"
+msgid "LAN Danmu API URL (including token)"
+msgstr "局域网 Danmu API 地址（含令牌）"
+
+msgctxt "#32003"
+msgid "Enter API URL"
+msgstr "输入 API 地址"
+
+msgctxt "#32010"
+msgid "Overlay display"
+msgstr "弹幕显示"
+
+msgctxt "#32011"
+msgid "Font size"
+msgstr "字号"
+
+msgctxt "#32012"
+msgid "Opacity"
+msgstr "透明度"
+
+msgctxt "#32013"
+msgid "Top screen area"
+msgstr "显示区域（顶部）"
+
+msgctxt "#32014"
+msgid "Maximum comments per second"
+msgstr "每秒最多条数"
+
+msgctxt "#32015"
+msgid "Screen crossing time"
+msgstr "横跨屏幕时间"
+
+msgctxt "#32016"
+msgid "Time offset (seconds)"
+msgstr "时间偏移（秒）"
+
+msgctxt "#32101"
+msgid "Small"
+msgstr "小"
+
+msgctxt "#32102"
+msgid "Medium"
+msgstr "中"
+
+msgctxt "#32103"
+msgid "Large"
+msgstr "大"
+
+msgctxt "#32200"
+msgid "30%"
+msgstr "30%"
+
+msgctxt "#32201"
+msgid "40%"
+msgstr "40%"
+
+msgctxt "#32202"
+msgid "50%"
+msgstr "50%"
+
+msgctxt "#32203"
+msgid "60%"
+msgstr "60%"
+
+msgctxt "#32204"
+msgid "70%"
+msgstr "70%"
+
+msgctxt "#32205"
+msgid "80%"
+msgstr "80%"
+
+msgctxt "#32206"
+msgid "90%"
+msgstr "90%"
+
+msgctxt "#32207"
+msgid "100%"
+msgstr "100%"
+
+msgctxt "#32230"
+msgid "25%"
+msgstr "25%"
+
+msgctxt "#32231"
+msgid "33%"
+msgstr "33%"
+
+msgctxt "#32232"
+msgid "40%"
+msgstr "40%"
+
+msgctxt "#32233"
+msgid "50%"
+msgstr "50%"
+
+msgctxt "#32260"
+msgid "4"
+msgstr "4"
+
+msgctxt "#32261"
+msgid "6"
+msgstr "6"
+
+msgctxt "#32262"
+msgid "8"
+msgstr "8"
+
+msgctxt "#32263"
+msgid "10"
+msgstr "10"
+
+msgctxt "#32264"
+msgid "12"
+msgstr "12"
+
+msgctxt "#32290"
+msgid "6s"
+msgstr "6s"
+
+msgctxt "#32291"
+msgid "8s"
+msgstr "8s"
+
+msgctxt "#32292"
+msgid "10s"
+msgstr "10s"
+
+msgctxt "#32293"
+msgid "12s"
+msgstr "12s"
+
+msgctxt "#32320"
+msgid "-30s"
+msgstr "-30s"
+
+msgctxt "#32321"
+msgid "-15s"
+msgstr "-15s"
+
+msgctxt "#32322"
+msgid "-10s"
+msgstr "-10s"
+
+msgctxt "#32323"
+msgid "-5s"
+msgstr "-5s"
+
+msgctxt "#32324"
+msgid "-3s"
+msgstr "-3s"
+
+msgctxt "#32325"
+msgid "-2s"
+msgstr "-2s"
+
+msgctxt "#32326"
+msgid "-1s"
+msgstr "-1s"
+
+msgctxt "#32327"
+msgid "0s"
+msgstr "0s"
+
+msgctxt "#32328"
+msgid "1s"
+msgstr "1s"
+
+msgctxt "#32329"
+msgid "2s"
+msgstr "2s"
+
+msgctxt "#32330"
+msgid "3s"
+msgstr "3s"
+
+msgctxt "#32331"
+msgid "5s"
+msgstr "5s"
+
+msgctxt "#32332"
+msgid "10s"
+msgstr "10s"
+
+msgctxt "#32333"
+msgid "15s"
+msgstr "15s"
+
+msgctxt "#32334"
+msgid "30s"
+msgstr "30s"
+
+
+msgctxt "#32400"
+msgid "Danmaku settings"
+msgstr "弹幕设置"
+
+msgctxt "#32401"
+msgid "Danmu"
+msgstr "弹幕"
+
+msgctxt "#32402"
+msgid "Left/right: adjust · OK: cycle"
+msgstr "左右调整 · 确认切换"
+
+msgctxt "#32403"
+msgid "Back"
+msgstr "返回"
+
+msgctxt "#32404"
+msgid "Danmaku"
+msgstr "弹幕开关"
+
+msgctxt "#32405"
+msgid "Off"
+msgstr "关闭"
+
+msgctxt "#32406"
+msgid "On"
+msgstr "开启"
+
+msgctxt "#32407"
+msgid "Density"
+msgstr "密度"
+
+msgctxt "#32408"
+msgid "Crossing time"
+msgstr "划过时间"
+
+msgctxt "#32409"
+msgid "Allow DNS hostnames (advanced)"
+msgstr "允许域名地址（高级）"
+
+msgctxt "#32410"
+msgid "Current overlay status"
+msgstr "当前弹幕状态"
+
+msgctxt "#32411"
+msgid "Test API connection"
+msgstr "测试 API 连接"
+
+msgctxt "#32412"
+msgid "Optional skin maintenance"
+msgstr "可选皮肤维护"
+
+msgctxt "#32413"
+msgid "Install OSD entry (Arctic Zephyr Reloaded)"
+msgstr "安装控制栏入口（Arctic Zephyr Reloaded）"
+
+msgctxt "#32414"
+msgid "Restore original OSD"
+msgstr "恢复原控制栏"
+
+msgctxt "#32415"
+msgid "Reload skin (idle only)"
+msgstr "重载皮肤（仅空闲时）"
+
+msgctxt "#32420"
+msgid "Idle: no video"
+msgstr "空闲：未播放视频"
+
+msgctxt "#32421"
+msgid "Overlay disabled"
+msgstr "弹幕已关闭"
+
+msgctxt "#32422"
+msgid "API address not configured"
+msgstr "尚未配置 API 地址"
+
+msgctxt "#32423"
+msgid "Invalid API configuration"
+msgstr "API 配置无效"
+
+msgctxt "#32424"
+msgid "Waiting for confirmed movie or episode metadata"
+msgstr "等待可确认的电影或剧集信息"
+
+msgctxt "#32425"
+msgid "Loading / preparing comments"
+msgstr "正在加载或准备弹幕"
+
+msgctxt "#32426"
+msgid "Overlay active"
+msgstr "弹幕正在运行"
+
+msgctxt "#32427"
+msgid "No verified match (ambiguous titles are ignored)"
+msgstr "未找到可确认的匹配（忽略歧义作品）"
+
+msgctxt "#32428"
+msgid "No usable comment data"
+msgstr "没有可用弹幕数据"
+
+msgctxt "#32429"
+msgid "All comments filtered by the current layout"
+msgstr "当前显示规则过滤了全部弹幕"
+
+msgctxt "#32430"
+msgid "API unavailable or invalid response"
+msgstr "API 不可用或响应异常"
+
+msgctxt "#32431"
+msgid "Overlay failed safely; see sanitized Kodi log"
+msgstr "弹幕已安全停止；参见脱敏 Kodi 日志"
+
+msgctxt "#32432"
+msgid "Service not running or status unavailable"
+msgstr "服务未运行或状态未知"
+
+msgctxt "#32434"
+msgid "Original OSD restored. Reload skin when idle."
+msgstr "原控制栏已恢复，空闲时重载皮肤。"
+
+msgctxt "#32435"
+msgid "OSD entry already installed and backup verified."
+msgstr "入口已安装且原文件备份已验证。"
+
+msgctxt "#32436"
+msgid "OSD entry installed and original backed up. Reload skin."
+msgstr "入口已安装并备份原文件，请重载皮肤。"
+
+msgctxt "#32437"
+msgid "OSD maintenance refused. See sanitized Kodi log."
+msgstr "控制栏维护被拒绝，请参见脱敏 Kodi 日志。"
+
+msgctxt "#32438"
+msgid "Stop video playback before this operation."
+msgstr "请先停止视频播放再操作。"
+
+msgctxt "#32439"
+msgid "Reload the skin now?"
+msgstr "现在重载皮肤？"
+
+msgctxt "#32440"
+msgid "Checking a synthetic search request..."
+msgstr "正在使用合成关键词检查连接…"
+
+msgctxt "#32441"
+msgid "API connection test failed"
+msgstr "API 连接测试失败"
+
+msgctxt "#32442"
+msgid "API reachable; valid JSON search response received."
+msgstr "API 可达，收到有效的 JSON 搜索响应。"

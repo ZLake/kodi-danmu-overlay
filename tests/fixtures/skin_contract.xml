@@ -1,0 +1,87 @@
+<includes>
+    <include name="DefOSDButtons"><width>216</width></include>
+    <include name="DefOSDButtonsNewOSD"><width>140</width></include>
+    <include name="OSD1">
+        <control type="group">
+            <control type="grouplist" id="100">
+                <control type="button" id="1">
+                    <description>Audio</description>
+                    <label>292</label>
+                    <onclick>ActivateWindow(124)</onclick>
+                    <include>DefOSDButtons</include>
+                </control>
+                <control type="button" id="2">
+                    <description>Video Settings</description>
+                    <label>291</label>
+                    <onclick>ActivateWindow(123)</onclick>
+                    <include>DefOSDButtons</include>
+                </control>
+                <control type="button" id="3">
+                    <description>Subs</description>
+                    <label>$LOCALIZE[287]</label>
+                    <onclick>Action(ShowSubtitles)</onclick>
+                    <include>DefOSDButtons</include>
+                </control>
+            </control>
+            <control type="grouplist" id="101">
+                <onleft>3</onleft>
+            </control>
+        </control>
+    </include>
+    <include name="OSD2">
+        <control type="group">
+            <control type="grouplist" id="100">
+                <control type="button" id="1">
+                    <description>Audio</description>
+                    <label>292</label>
+                    <onclick>ActivateWindow(124)</onclick>
+                    <include>DefOSDButtonsNewOSD</include>
+                    <visible>$EXP[VideoOSDShort]</visible>
+                </control>
+                <control type="button" id="2">
+                    <description>Video Settings</description>
+                    <label>291</label>
+                    <onclick>ActivateWindow(123)</onclick>
+                    <include>DefOSDButtonsNewOSD</include>
+                    <visible>$EXP[VideoOSDShort]</visible>
+                </control>
+                <control type="button" id="3">
+                    <description>Subs</description>
+                    <label>$LOCALIZE[287]</label>
+                    <onclick>Action(ShowSubtitles)</onclick>
+                    <include>DefOSDButtonsNewOSD</include>
+                    <visible>$EXP[VideoOSDShort]</visible>
+                </control>
+                <control type="button" id="210">
+                    <description>Audio</description>
+                    <label>292</label>
+                    <width>OSDLabelsWidthWide</width>
+                    <onclick>ActivateWindow(124)</onclick>
+                    <include>DefOSDButtonsNewOSD</include>
+                    <visible>$EXP[VideoOSDWide]</visible>
+                </control>
+                <control type="button" id="220">
+                    <description>Video Settings</description>
+                    <label>291</label>
+                    <width>OSDLabelsWidthWide</width>
+                    <onclick>ActivateWindow(123)</onclick>
+                    <include>DefOSDButtonsNewOSD</include>
+                    <visible>$EXP[VideoOSDWide]</visible>
+                </control>
+                <control type="button" id="230">
+                    <description>Subs</description>
+                    <label>$LOCALIZE[287]</label>
+                    <width>OSDLabelsWidthWide</width>
+                    <onclick>Action(ShowSubtitles)</onclick>
+                    <include>DefOSDButtonsNewOSD</include>
+                    <visible>$EXP[VideoOSDWide]</visible>
+                </control>
+            </control>
+            <control type="grouplist" id="101">
+                <onleft condition="$EXP[VideoOSDShort]">3</onleft>
+                <onleft condition="$EXP[VideoOSDWide]">230</onleft>
+            </control>
+        </control>
+    </include>
+    <include name="OSD3"><control type="button" id="9000"><label>test</label></control></include>
+</includes>

@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='utf-8'?>
+<settings version="1">
+  <section id="service.danmu.overlay">
+    <category id="connection" label="32000">
+      <group id="1">
+        <setting id="enabled" type="boolean" label="32001">
+          <default>false</default>
+          <control type="toggle" />
+        </setting>
+        <setting id="allow_hostname" type="boolean" label="32409">
+          <default>false</default>
+          <control type="toggle" />
+        </setting>
+        <setting id="api_url" type="string" label="32002">
+          <default />
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
+          <control type="edit" format="string">
+            <heading>32003</heading>
+          </control>
+        </setting>
+        <setting id="recent_status" type="action" label="32410">
+          <data>RunScript(special://home/addons/service.danmu.overlay/status_tools.py,status)</data>
+          <control type="button" format="action"></control>
+        </setting>
+        <setting id="test_connection" type="action" label="32411">
+          <data>RunScript(special://home/addons/service.danmu.overlay/status_tools.py,check)</data>
+          <control type="button" format="action"></control>
+        </setting>
+      </group>
+    </category>
+    <category id="display" label="32010">
+      <group id="1">
+        <setting id="font_size" type="string" label="32011">
+          <default>small</default>
+          <constraints>
+            <options>
+              <option label="32101">small</option>
+              <option label="32102">medium</option>
+              <option label="32103">large</option>
+            </options>
+          </constraints>
+          <control type="list" format="string" />
+        </setting>
+        <setting id="opacity" type="integer" label="32012">
+          <default>80</default>
+          <constraints>
+            <options>
+              <option label="32200">30</option>
+              <option label="32201">40</option>
+              <option label="32202">50</option>
+              <option label="32203">60</option>
+              <option label="32204">70</option>
+              <option label="32205">80</option>
+              <option label="32206">90</option>
+              <option label="32207">100</option>
+            </options>
+          </constraints>
+          <control type="list" format="integer" />
+        </setting>
+        <setting id="area" type="integer" label="32013">
+          <default>33</default>
+          <constraints>
+            <options>
+              <option label="32230">25</option>
+              <option label="32231">33</option>
+              <option label="32232">40</option>
+              <option label="32233">50</option>
+            </options>
+          </constraints>
+          <control type="list" format="integer" />
+        </setting>
+        <setting id="density" type="integer" label="32014">
+          <default>8</default>
+          <constraints>
+            <options>
+              <option label="32260">4</option>
+              <option label="32261">6</option>
+              <option label="32262">8</option>
+              <option label="32263">10</option>
+              <option label="32264">12</option>
+            </options>
+          </constraints>
+          <control type="list" format="integer" />
+        </setting>
+        <setting id="speed" type="integer" label="32015">
+          <default>8</default>
+          <constraints>
+            <options>
+              <option label="32290">6</option>
+              <option label="32291">8</option>
+              <option label="32292">10</option>
+              <option label="32293">12</option>
+            </options>
+          </constraints>
+          <control type="list" format="integer" />
+        </setting>
+        <setting id="offset" type="integer" label="32016">
+          <default>0</default>
+          <constraints>
+            <options>
+              <option label="32320">-30</option>
+              <option label="32321">-15</option>
+              <option label="32322">-10</option>
+              <option label="32323">-5</option>
+              <option label="32324">-3</option>
+              <option label="32325">-2</option>
+              <option label="32326">-1</option>
+              <option label="32327">0</option>
+              <option label="32328">1</option>
+              <option label="32329">2</option>
+              <option label="32330">3</option>
+              <option label="32331">5</option>
+              <option label="32332">10</option>
+              <option label="32333">15</option>
+              <option label="32334">30</option>
+            </options>
+          </constraints>
+          <control type="list" format="integer" />
+        </setting>
+      </group>
+    </category>
+    <category id="maintenance" label="32412">
+      <group id="1">
+        <setting id="install_osd" type="action" label="32413">
+          <data>RunScript(special://home/addons/service.danmu.overlay/install_osd.py)</data>
+          <control type="button" format="action"><close>true</close></control>
+        </setting>
+        <setting id="restore_osd" type="action" label="32414">
+          <data>RunScript(special://home/addons/service.danmu.overlay/install_osd.py,restore)</data>
+          <control type="button" format="action"><close>true</close></control>
+        </setting>
+        <setting id="reload_skin" type="action" label="32415">
+          <data>RunScript(special://home/addons/service.danmu.overlay/status_tools.py,reload)</data>
+          <control type="button" format="action"><close>true</close></control>
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>

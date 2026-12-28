@@ -1,0 +1,35 @@
+# Changelog
+
+## 0.2.6 — unreleased preview
+- Separate playback opening, AV-start and hard end callbacks; invalidate old jobs before reading Kodi metadata or paths. Preserve previous-item guard through temporary empty paths, path/read errors and single not-playing observations.
+- Verify stable media identity (type, Kodi ID plus coherent series/season/episode or movie title/year), not mutable episode titles or file names. Require stable metadata, raw path and callback epoch before committing; low-rate local metadata polling detects silent same-URL changes.
+- Allow confirmed same-item provisional plugin-to-stream handoffs, including blank gaps; require advancing playback clock for persistent plugin URLs. Ambiguous transitions remain fail-closed with an explicit off/on retry.
+- Persist original and patched file hashes with patch revision and target in a bounded rollback manifest. Verify current and older preview patches byte-for-byte; refuse unknown, corrupted or concurrently edited files. Restore before upgrading or changing skin.
+- Independent offline regression and real-device acceptance of this candidate are distinct; 0.2.5 hardware results remain historical.
+
+## 0.2.5 — unreleased preview
+- Delay first overlay submission until the playback identity is stable for 1.5 seconds, and re-read metadata immediately before submission. This covers actual movie playback entering fullscreen before its final stream URL.
+
+## 0.2.4 — unreleased preview
+- Preserve the left OSD group width while distributing its three cells across four buttons; remove inherited oversized text padding so captions remain readable. Restore old preview skin patches before upgrading.
+
+## 0.2.3 — unreleased preview
+- Fix Kodi plugin-to-stream provisional URL resolution before the first fullscreen overlay begins; preserve prior committed playback guards until the new overlay actually begins.
+- Regression test for the actual observed Kodi startup sequence.
+
+## 0.2.2 — unreleased preview
+- Invalidate stale playback generations immediately, including same-URL episode changes and delayed metadata.
+- Reject remote paths, contradictory episode numbers and known movie-year conflicts; avoid ambiguous movie matches.
+- Distinguish filtered, no-match, empty and API-error states; bounded retry on API failure, no empty renderer allocation.
+- Add localized service diagnostics, idle-only connection test, skin restore and reload actions.
+- Require verified rollback before reapplying an existing OSD patch; restore even after switching skin or layout.
+- Enforce total HTTP response deadline even for trickling header bytes; reject oversized JSON object structures before decoding and distinguish business/protocol failure from valid empty responses.
+- Add deterministic packaging and regression tests; physical acceptance still pending.
+
+## 0.2.1 — unreleased preview
+- Portable endpoint configuration (numeric IPv4/IPv6, optional DNS name); no embedded deployment configuration.
+- Generic skin font selection with verified profile retained for Arctic Zephyr Reloaded.
+- Localized Chinese/English playback quick menu and optional native OSD integration.
+- Freeze overlay on explicit pause/playback OSD; realign to current video time on dismissal, preserving the native subtitle track.
+- Source distribution includes synthetic offline tests, third-party notices and installation/restore documentation.
+- Platform and real-device acceptance remain pending; no public release yet.

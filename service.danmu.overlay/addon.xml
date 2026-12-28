@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<addon id="service.danmu.overlay" name="Danmu Overlay" version="0.2.6" provider-name="Lake">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0" />
+  </requires>
+  <extension point="xbmc.service" library="service.py" start="login" />
+  <extension point="xbmc.addon.metadata">
+    <platform>all</platform>
+    <summary lang="en_GB">Independent native danmaku overlay</summary>
+    <description lang="en_GB">Fetch comments from a configured compatible API and display them independently with native Kodi controls, preserving video, audio and subtitles. Optional Arctic Zephyr Reloaded OSD adapter and cross-skin quick-menu script.</description>
+    <summary lang="zh_CN">原生独立弹幕叠加</summary>
+    <description lang="zh_CN">从已配置的局域网 Danmu API 获取弹幕，以原生 Kodi 控件和动画叠加在视频上，保留原画、音轨和中文字幕。播放控制栏弹幕快捷入口（Arctic Zephyr Reloaded）及设置可调整字号、透明度、密度、区域和时间偏移。默认禁用，配置后启用。</description>
+    <license>MIT</license>
+  </extension>
+</addon>

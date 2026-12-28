@@ -1,0 +1,357 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_gb\n"
+
+msgctxt "#32000"
+msgid "Connection"
+msgstr "Connection"
+
+msgctxt "#32001"
+msgid "Enable independent overlay"
+msgstr "Enable independent overlay"
+
+msgctxt "#32002"
+msgid "LAN Danmu API URL (including token)"
+msgstr "LAN Danmu API URL (including token)"
+
+msgctxt "#32003"
+msgid "Enter API URL"
+msgstr "Enter API URL"
+
+msgctxt "#32010"
+msgid "Overlay display"
+msgstr "Overlay display"
+
+msgctxt "#32011"
+msgid "Font size"
+msgstr "Font size"
+
+msgctxt "#32012"
+msgid "Opacity"
+msgstr "Opacity"
+
+msgctxt "#32013"
+msgid "Top screen area"
+msgstr "Top screen area"
+
+msgctxt "#32014"
+msgid "Maximum comments per second"
+msgstr "Maximum comments per second"
+
+msgctxt "#32015"
+msgid "Screen crossing time"
+msgstr "Screen crossing time"
+
+msgctxt "#32016"
+msgid "Time offset (seconds)"
+msgstr "Time offset (seconds)"
+
+msgctxt "#32101"
+msgid "Small"
+msgstr "Small"
+
+msgctxt "#32102"
+msgid "Medium"
+msgstr "Medium"
+
+msgctxt "#32103"
+msgid "Large"
+msgstr "Large"
+
+msgctxt "#32200"
+msgid "30%"
+msgstr "30%"
+
+msgctxt "#32201"
+msgid "40%"
+msgstr "40%"
+
+msgctxt "#32202"
+msgid "50%"
+msgstr "50%"
+
+msgctxt "#32203"
+msgid "60%"
+msgstr "60%"
+
+msgctxt "#32204"
+msgid "70%"
+msgstr "70%"
+
+msgctxt "#32205"
+msgid "80%"
+msgstr "80%"
+
+msgctxt "#32206"
+msgid "90%"
+msgstr "90%"
+
+msgctxt "#32207"
+msgid "100%"
+msgstr "100%"
+
+msgctxt "#32230"
+msgid "25%"
+msgstr "25%"
+
+msgctxt "#32231"
+msgid "33%"
+msgstr "33%"
+
+msgctxt "#32232"
+msgid "40%"
+msgstr "40%"
+
+msgctxt "#32233"
+msgid "50%"
+msgstr "50%"
+
+msgctxt "#32260"
+msgid "4"
+msgstr "4"
+
+msgctxt "#32261"
+msgid "6"
+msgstr "6"
+
+msgctxt "#32262"
+msgid "8"
+msgstr "8"
+
+msgctxt "#32263"
+msgid "10"
+msgstr "10"
+
+msgctxt "#32264"
+msgid "12"
+msgstr "12"
+
+msgctxt "#32290"
+msgid "6s"
+msgstr "6s"
+
+msgctxt "#32291"
+msgid "8s"
+msgstr "8s"
+
+msgctxt "#32292"
+msgid "10s"
+msgstr "10s"
+
+msgctxt "#32293"
+msgid "12s"
+msgstr "12s"
+
+msgctxt "#32320"
+msgid "-30s"
+msgstr "-30s"
+
+msgctxt "#32321"
+msgid "-15s"
+msgstr "-15s"
+
+msgctxt "#32322"
+msgid "-10s"
+msgstr "-10s"
+
+msgctxt "#32323"
+msgid "-5s"
+msgstr "-5s"
+
+msgctxt "#32324"
+msgid "-3s"
+msgstr "-3s"
+
+msgctxt "#32325"
+msgid "-2s"
+msgstr "-2s"
+
+msgctxt "#32326"
+msgid "-1s"
+msgstr "-1s"
+
+msgctxt "#32327"
+msgid "0s"
+msgstr "0s"
+
+msgctxt "#32328"
+msgid "1s"
+msgstr "1s"
+
+msgctxt "#32329"
+msgid "2s"
+msgstr "2s"
+
+msgctxt "#32330"
+msgid "3s"
+msgstr "3s"
+
+msgctxt "#32331"
+msgid "5s"
+msgstr "5s"
+
+msgctxt "#32332"
+msgid "10s"
+msgstr "10s"
+
+msgctxt "#32333"
+msgid "15s"
+msgstr "15s"
+
+msgctxt "#32334"
+msgid "30s"
+msgstr "30s"
+
+
+msgctxt "#32400"
+msgid "Danmaku settings"
+msgstr "Danmaku settings"
+
+msgctxt "#32401"
+msgid "Danmu"
+msgstr "Danmu"
+
+msgctxt "#32402"
+msgid "Left/right: adjust · OK: cycle"
+msgstr "Left/right: adjust · OK: cycle"
+
+msgctxt "#32403"
+msgid "Back"
+msgstr "Back"
+
+msgctxt "#32404"
+msgid "Danmaku"
+msgstr "Danmaku"
+
+msgctxt "#32405"
+msgid "Off"
+msgstr "Off"
+
+msgctxt "#32406"
+msgid "On"
+msgstr "On"
+
+msgctxt "#32407"
+msgid "Density"
+msgstr "Density"
+
+msgctxt "#32408"
+msgid "Crossing time"
+msgstr "Crossing time"
+
+msgctxt "#32409"
+msgid "Allow DNS hostnames (advanced)"
+msgstr "Allow DNS hostnames (advanced)"
+
+msgctxt "#32410"
+msgid "Current overlay status"
+msgstr "Current overlay status"
+
+msgctxt "#32411"
+msgid "Test API connection"
+msgstr "Test API connection"
+
+msgctxt "#32412"
+msgid "Optional skin maintenance"
+msgstr "Optional skin maintenance"
+
+msgctxt "#32413"
+msgid "Install OSD entry (Arctic Zephyr Reloaded)"
+msgstr "Install OSD entry (Arctic Zephyr Reloaded)"
+
+msgctxt "#32414"
+msgid "Restore original OSD"
+msgstr "Restore original OSD"
+
+msgctxt "#32415"
+msgid "Reload skin (idle only)"
+msgstr "Reload skin (idle only)"
+
+msgctxt "#32420"
+msgid "Idle: no video"
+msgstr "Idle: no video"
+
+msgctxt "#32421"
+msgid "Overlay disabled"
+msgstr "Overlay disabled"
+
+msgctxt "#32422"
+msgid "API address not configured"
+msgstr "API address not configured"
+
+msgctxt "#32423"
+msgid "Invalid API configuration"
+msgstr "Invalid API configuration"
+
+msgctxt "#32424"
+msgid "Waiting for confirmed movie or episode metadata"
+msgstr "Waiting for confirmed movie or episode metadata"
+
+msgctxt "#32425"
+msgid "Loading / preparing comments"
+msgstr "Loading / preparing comments"
+
+msgctxt "#32426"
+msgid "Overlay active"
+msgstr "Overlay active"
+
+msgctxt "#32427"
+msgid "No verified match (ambiguous titles are ignored)"
+msgstr "No verified match (ambiguous titles are ignored)"
+
+msgctxt "#32428"
+msgid "No usable comment data"
+msgstr "No usable comment data"
+
+msgctxt "#32429"
+msgid "All comments filtered by the current layout"
+msgstr "All comments filtered by the current layout"
+
+msgctxt "#32430"
+msgid "API unavailable or invalid response"
+msgstr "API unavailable or invalid response"
+
+msgctxt "#32431"
+msgid "Overlay failed safely; see sanitized Kodi log"
+msgstr "Overlay failed safely; see sanitized Kodi log"
+
+msgctxt "#32432"
+msgid "Service not running or status unavailable"
+msgstr "Service not running or status unavailable"
+
+msgctxt "#32434"
+msgid "Original OSD restored. Reload skin when idle."
+msgstr "Original OSD restored. Reload skin when idle."
+
+msgctxt "#32435"
+msgid "OSD entry already installed and backup verified."
+msgstr "OSD entry already installed and backup verified."
+
+msgctxt "#32436"
+msgid "OSD entry installed and original backed up. Reload skin."
+msgstr "OSD entry installed and original backed up. Reload skin."
+
+msgctxt "#32437"
+msgid "OSD maintenance refused. See sanitized Kodi log."
+msgstr "OSD maintenance refused. See sanitized Kodi log."
+
+msgctxt "#32438"
+msgid "Stop video playback before this operation."
+msgstr "Stop video playback before this operation."
+
+msgctxt "#32439"
+msgid "Reload the skin now?"
+msgstr "Reload the skin now?"
+
+msgctxt "#32440"
+msgid "Checking a synthetic search request..."
+msgstr "Checking a synthetic search request..."
+
+msgctxt "#32441"
+msgid "API connection test failed"
+msgstr "API connection test failed"
+
+msgctxt "#32442"
+msgid "API reachable; valid JSON search response received."
+msgstr "API reachable; valid JSON search response received."
