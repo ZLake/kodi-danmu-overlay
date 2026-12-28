@@ -106,17 +106,17 @@ def current_media():
     return media_from_item((result or {}).get("item") or {})
 
 
-def fullscreen_state():
+def fullscreen_visible():
     window, dialog = xbmcgui.getCurrentWindowId(), xbmcgui.getCurrentWindowDialogId()
     if window != VIDEO_WINDOW:
-        return False, False
+        return False
     own = False
     if 13000 <= dialog <= 13099:
         try:
             own = xbmcgui.Window(dialog).getProperty(QUICK_PROPERTY) == "1"
         except (RuntimeError, ValueError):
             pass
-    return overlay_visible(window, dialog, own), dialog == 12901 or own
+    return overlay_visible(window, dialog, own)
 
 
 def normal_playback():
@@ -187,7 +187,6 @@ def run():
     last_status = ""
     was_frozen = False
     last_visible = None
-    held_at = None
     refresh = True
     last_published = None
 
@@ -239,7 +238,6 @@ def run():
                     plugin_clock = None
                     plugin_advancing = False
                     metadata_misses = 0
-                    held_at = None
                     retry_at = None
                     retry_count = 0
                     next_identity = 0.0
@@ -287,7 +285,6 @@ def run():
                     last_status=""
                     last_visible=None
                     was_frozen=False
-                    held_at=None
                     publish_state("waiting_metadata")
                 if not player.isPlayingVideo():
                     # One False can occur while Kodi hands over a stream, even
@@ -303,7 +300,6 @@ def run():
                         ctrl.end()
                     identity=media=layout_key=None
                     recovery_expected=handoff_expected=None
-                    held_at=None
                     plugin_clock=None
                     plugin_advancing=False
                     metadata_misses=0
@@ -357,7 +353,6 @@ def run():
                     last_status=""
                     last_visible=None
                     was_frozen=False
-                    held_at=None
                     publish_state("waiting_metadata")
                     log("playback identity changed; previous overlay cleared")
                 if not key or awaiting_start:
@@ -365,11 +360,10 @@ def run():
                     monitor.waitForAbort(.15)
                     continue
                 if reset:
-                    held_at = None
                     if ctrl.driver:
                         ctrl.driver.reset()
                         log("playback discontinuity; overlay reset")
-                visible, osd_open = fullscreen_state()
+                visible = fullscreen_visible()
                 # The local metadata recheck is deliberately low-frequency;
                 # it also catches a same-URL switch missing all player callbacks.
                 if layout_key is not None and now >= next_active_metadata:
@@ -388,7 +382,6 @@ def run():
                         handoff_expected = pending_handoff = pending_origin = None
                         ctrl.end()
                         media = layout_key = None
-                        held_at = None
                         was_frozen = False
                         last_status = ""
                         identity_started = now
@@ -453,8 +446,8 @@ def run():
                 if signals.epoch()!=events.epoch:
                     continue
                 if layout_key is not None and ctrl.status not in ('unmatched', 'empty', 'filtered', 'failed', 'error'):
-                    real_paused = visible and player.paused(now)
-                    paused = visible and (real_paused or osd_open)
+                    # Non-modal OSD visibility is independent of playback state.
+                    paused = visible and player.paused(now)
                     running = visible and not paused and normal_playback()
                     # Read a second time only during a transition when the
                     # playback predicate was false; never clear on a race.
@@ -464,20 +457,9 @@ def run():
                         log("fullscreen=%s dialog=%d" % (visible,xbmcgui.getCurrentWindowDialogId()))
                         last_visible = visible
                     video_time = player.getTime() if running or paused else 0.0
-                    # The playback control bar/quick panel holds the overlay
-                    # visually, without pausing the actual video. Re-sync to
-                    # the video clock when the OSD is dismissed.
-                    resync = False
-                    if visible and osd_open:
-                        if held_at is None:
-                            held_at = video_time
-                        video_time = held_at
-                    else:
-                        resync = held_at is not None and abs(video_time-held_at)>.45
-                        held_at = None
                     if signals.epoch()!=events.epoch:
                         continue
-                    ctrl.tick(video_time, now, running, visible, paused=paused, resync=resync)
+                    ctrl.tick(video_time, now, running, visible, paused=paused)
                     frozen = bool(ctrl.driver and ctrl.driver.frozen_at is not None)
                     if frozen != was_frozen:
                         log(("frozen visible=%d" % len(ctrl.renderer.active)) if frozen else "unfrozen")
@@ -516,7 +498,6 @@ def run():
                 layout_key = None
                 identity_started = now
                 next_metadata = next_geometry = now
-                held_at = None
                 retry_at = None
                 publish_state("waiting_metadata")
                 monitor.waitForAbort(.35)

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<addon id="service.danmu.overlay" name="Danmu Overlay" version="0.2.6" provider-name="Lake">
+<addon id="service.danmu.overlay" name="Danmu Overlay" version="0.2.7" provider-name="Lake">
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
   </requires>

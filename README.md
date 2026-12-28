@@ -2,13 +2,13 @@
 
 An independent native Kodi danmaku overlay for a user-configured, dandanplay-compatible Danmu API. It does not set, replace, or disable the video subtitle track, alter audio/video playback, or obtain media. See [中文说明](README.zh-CN.md).
 
-**v0.2.6 is the first public preview. Offline CI has passed on Python 3.8, 3.10, 3.12 and 3.13 (119 passed and 1 optional test skipped per version), as has limited Android TV acceptance. Other devices and skins remain unverified.**
+**v0.2.7 is an unreleased candidate; the latest published preview is v0.2.6. Offline CI has passed on Python 3.8, 3.10, 3.12 and 3.13 (119 passed and 1 optional test skipped per version), as has limited Android TV acceptance. Other devices and skins remain unverified.**
 
 ## Features
 - Native Kodi GUI animation, bounded label pool and precomputed collision/density scheduling. No Python video-frame drawing or native binary dependencies.
 - Asynchronous bounded API requests, cancellation on media changes, local bounded cache; strict episode/season matching.
 - Adjustable font size, opacity, coverage, density, crossing time, time offset.
-- Pause and playback-control OSD freeze the current overlay; on close, realign to the video clock. Seeking invalidates the old overlay.
+- v0.2.7 candidate: actual pause freezes the current overlay; opening or closing playback-control OSD or the Danmu quick menu while video plays leaves comments moving. Seeking invalidates the old overlay.
 - Optional OSD skin adapter. Core service does not require a particular NAS, Jellyfin, Android, or skin. Metadata is read from Kodi JSON-RPC for recognized movie/episode items.
 
 ## Requirements and compatibility

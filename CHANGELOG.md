@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.7 — unreleased preview
+- Fix: opening or dismissing the playback OSD or Danmu quick menu no longer freezes the overlay or holds the video clock. Only actual playback pause freezes active comments; existing seek and buffering handling is unchanged.
+- Add continuous-service regression coverage for OSD and quick-menu transitions, actual pause/resume with and without a menu, and live playback-clock synchronization.
+- 修复：播放控制栏和弹幕快捷菜单不再冻结弹幕；仅真实暂停才冻结，恢复即继续滚动，保留跳转和缓冲处理。新增服务主循环回归测试。
+
 ## 0.2.6 — 2026-12-28 · first public preview
 - Separate playback opening, AV-start and hard end callbacks; invalidate old jobs before reading Kodi metadata or paths. Preserve previous-item guard through temporary empty paths, path/read errors and single not-playing observations.
 - Verify stable media identity (type, Kodi ID plus coherent series/season/episode or movie title/year), not mutable episode titles or file names. Require stable metadata, raw path and callback epoch before committing; low-rate local metadata polling detects silent same-URL changes.
