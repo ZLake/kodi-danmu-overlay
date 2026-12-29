@@ -131,6 +131,14 @@
           <data>RunScript(special://home/addons/service.danmu.overlay/install_osd.py,restore)</data>
           <control type="button" format="action"><close>true</close></control>
         </setting>
+        <setting id="install_emoji_font" type="action" label="32450">
+          <data>RunScript(special://home/addons/service.danmu.overlay/install_emoji_font.py)</data>
+          <control type="button" format="action"><close>true</close></control>
+        </setting>
+        <setting id="restore_emoji_font" type="action" label="32454">
+          <data>RunScript(special://home/addons/service.danmu.overlay/install_emoji_font.py,restore)</data>
+          <control type="button" format="action"><close>true</close></control>
+        </setting>
         <setting id="reload_skin" type="action" label="32415">
           <data>RunScript(special://home/addons/service.danmu.overlay/status_tools.py,reload)</data>
           <control type="button" format="action"><close>true</close></control>

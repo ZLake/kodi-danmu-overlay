@@ -355,3 +355,23 @@ msgstr "API 连接测试失败"
 msgctxt "#32442"
 msgid "API reachable; valid JSON search response received."
 msgstr "API 可达，收到有效的 JSON 搜索响应。"
+
+msgctxt "#32450"
+msgid "Install optional emoji font (Arctic Zephyr)"
+msgstr "安装可选弹幕表情字体（Arctic Zephyr）"
+
+msgctxt "#32451"
+msgid "Select the verified DanmuOverlayEmojiBMP.ttf"
+msgstr "选择已校验的 DanmuOverlayEmojiBMP.ttf"
+
+msgctxt "#32452"
+msgid "Font maintenance complete. Restart Kodi before using the optional font."
+msgstr "字体维护已完成。请完整重启 Kodi 后使用可选字体。"
+
+msgctxt "#32453"
+msgid "Font maintenance refused. Stop video and verify font/skin backup."
+msgstr "拒绝字体维护，请停止播放并校验字体与皮肤备份。"
+
+msgctxt "#32454"
+msgid "Restore original font configuration (Arctic Zephyr)"
+msgstr "恢复原始字体配置（Arctic Zephyr）"

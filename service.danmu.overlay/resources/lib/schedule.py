@@ -12,6 +12,7 @@ from heapq import heapify, heapreplace, heappush, heappop
 from math import isfinite
 from typing import NamedTuple
 import unicodedata
+from emote_tags import normalize_emote_tags
 
 SCROLL = 1
 BOTTOM = 4
@@ -76,11 +77,25 @@ def normalize(raw):
     return out
 
 
-def estimated_width(text, em):
+def estimated_width(text, em, emoji_font=False):
     # Latin uppercase/W etc. may approach 1em; use a conservative bound.
     # Even combining marks are counted to avoid underestimating fallback glyphs.
     width = 0.0
     for ch in text:
+        # The optional face has emoji with up to 1.27em advance. Include
+        # supplementary characters and verified BMP symbol ranges, including
+        # combining enclosing keycap. Default layout is unchanged.
+        if emoji_font:
+            code = ord(ch)
+            # Verified full-face advances for two wide punctuation glyphs.
+            # The standard budget otherwise covers every encoded glyph.
+            if code == 0x2E3A or code == 0x2E3B:
+                width += em * (1.75 if code == 0x2E3A else 2.50)
+                continue
+            if (code > 0xffff or 0x2300 <= code <= 0x27ff or 0x2b00 <= code <= 0x2bff
+                    or code in (0x20e3,0x2139,0x21a9,0x21aa)):
+                width += em * 1.40
+                continue
         width += em * (0.8 if ch.isascii() and ch.islower() else 1.15)
     return max(em, round(width) + 8)
 
@@ -101,6 +116,7 @@ class Layout:
     max_per_second: int = 12
     max_active: int = 24
     offset: float = 0.0
+    emoji_font: bool = False
 
     def __post_init__(self):
         if not (64 <= self.width <= 8192 and 64 <= self.height <= 8192
@@ -176,7 +192,8 @@ def compile_timeline(comments, cfg):
             stats["lane_drop"] += 1
             continue
         _, row = q[0]
-        width = estimated_width(c.text, cfg.em)
+        text = normalize_emote_tags(c.text) if cfg.emoji_font else c.text
+        width = estimated_width(text, cfg.em, cfg.emoji_font)
         # Long labels are discarded rather than truncating playback or overflowing.
         if width > cfg.width * 0.85:
             stats["width_drop"] += 1
@@ -192,7 +209,7 @@ def compile_timeline(comments, cfg):
             free = end
         heapreplace(q, (free, row))
         heappush(active_ends,end)
-        out.append(Placement(t, end, c.mode, c.text, c.color, y, width, x0, x1))
+        out.append(Placement(t, end, c.mode, text, c.color, y, width, x0, x1))
         sent += 1
         stats["scheduled"] += 1
     return Timeline(out, stats)

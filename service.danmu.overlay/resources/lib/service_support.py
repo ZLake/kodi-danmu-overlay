@@ -6,6 +6,7 @@ import threading
 from resolver import Media, norm
 from schedule import Layout
 from controller import Style
+from skin_fonts import EMOJI_ALIASES
 
 FONTS = {"small": ("font13", .028), "medium": ("Medium", .035),
          "large": ("Large", .045)}
@@ -168,7 +169,8 @@ class Settings:
         top = 1 if rows >= 2 else 0
         layout = Layout(width, height, em, row_height, area=self.area/100,
                         max_rows=6, top_rows=top, max_per_second=self.density,
-                        scroll_seconds=self.speed, offset=self.offset, max_active=24)
+                        scroll_seconds=self.speed, offset=self.offset, max_active=24,
+                        emoji_font=font in EMOJI_ALIASES.values())
         return layout, Style(font, round(255*self.opacity/100), 24)
 
 

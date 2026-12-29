@@ -19,7 +19,8 @@ from service_support import (Settings, Signals, media_from_item, overlay_visible
                              QUICK_PROPERTY, SETTINGS_MESSAGE, STATUS_PROPERTY, STATUS_LABELS,
                              stable_media_equal, candidate_eligible, plugin_path)
 from worker import LatestWorker
-from skin_fonts import pick_fonts
+from skin_fonts import (pick_fonts, emoji_profile, EMOJI_FILE, verified_emoji_font,
+                        FONT_RELOAD_PENDING, MAX_XML_BYTES)
 
 ID = "service.danmu.overlay"
 TAG = "[danmu-overlay] "
@@ -133,24 +134,46 @@ def dimensions():
 
 def active_font_profile():
     """Called once per media identity, never per overlay tick."""
-    # Preserve the measured Arctic layout; other skins discover their aliases.
-    if xbmc.getSkinDir() == "skin.arctic.zephyr.mod":
-        return None
-    for folder, height in (("xml",1080),("1080i",1080),("720p",720),("16x9",720),("PAL",576),("NTSC",480)):
+    # Preserve the measured Arctic layout unless the user explicitly installs
+    # all dedicated aliases and the face. No per-tick checks or skin writes.
+    arctic = xbmc.getSkinDir() == "skin.arctic.zephyr.mod"
+    dedicated = False
+    if arctic:
+        try:
+            if not xbmcgui.Window(10000).getProperty(FONT_RELOAD_PENDING):
+                font = xbmcvfs.translatePath("special://skin/fonts/" + EMOJI_FILE)
+                dedicated = verified_emoji_font(font)
+        except (RuntimeError, OSError, ValueError):
+            pass
+        if not dedicated:
+            return None
+    layouts = (("1080i",1080),) if arctic else (("xml",1080),("1080i",1080),
+                   ("720p",720),("16x9",720),("PAL",576),("NTSC",480))
+    for folder, height in layouts:
         path="special://skin/"+folder+"/Font.xml"
         if not xbmcvfs.exists(path):
             continue
         try:
             f=xbmcvfs.File(path)
             try:
-                raw=f.read(1024*1024)
+                raw=f.read(MAX_XML_BYTES + 1)
             finally:
                 f.close()
+            if len(raw.encode("utf-8") if isinstance(raw, str) else raw) > MAX_XML_BYTES:
+                continue
+            if dedicated and folder == "1080i":
+                profile=emoji_profile(raw,height)
+                if profile:
+                    return profile
+            if arctic:
+                return None
             profile=pick_fonts(raw,height)
             if profile:
                 return profile
         except (RuntimeError,OSError,ValueError):
             continue
+    if arctic:
+        return None
     # Common Kodi alias; do not assume Arctic-only Medium/Large aliases.
     return {slot:("font13",.028) for slot in ("small","medium","large")}
 

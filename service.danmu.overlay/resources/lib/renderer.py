@@ -8,6 +8,8 @@ from collections import deque
 import heapq
 
 from schedule import SCROLL
+from skin_fonts import EMOJI_ALIASES
+from emoji_bmp import display_text
 
 
 class NativeRenderer:
@@ -23,6 +25,7 @@ class NativeRenderer:
         self.initiated = 0
         self.max_active = 0
         self.row_height = row_height
+        self.emoji_bmp = font in EMOJI_ALIASES.values()
         self.frozen = False
         try:
             for _ in range(count):
@@ -88,7 +91,7 @@ class NativeRenderer:
             x = p.x_at(now)
             ctl.setPosition(x, p.y)
             ctl.setWidth(p.width)
-            ctl.setLabel(p.text)
+            ctl.setLabel(display_text(p.text) if self.emoji_bmp else p.text)
             self._animate(ctl,p,now,x)
             ctl.setVisible(True)
         except Exception:

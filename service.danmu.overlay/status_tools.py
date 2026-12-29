@@ -29,6 +29,10 @@ def run(command="status"):
     if command=="reload":
         if dialog.yesno(t(32415),t(32439)):
             if not xbmc.Player().isPlayingVideo():
+                # Keep the native asynchronous reload path. Some Kodi
+                # versions defer actual skin loading from modal settings;
+                # font maintenance's pending property is not cleared here.
+                # Restart Kodi after a font change for guaranteed activation.
                 xbmc.executebuiltin("ReloadSkin")
         return
     if command!="check":
