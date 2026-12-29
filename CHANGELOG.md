@@ -1,11 +1,11 @@
 # Changelog
 
-## 0.2.8 — unreleased candidate
+## 0.2.8 — 2026-12-29 · preview
 - Optional separately packaged OFL monochrome emoji font: explicit verified Arctic Zephyr maintenance, exact restoration, default skin font profile unchanged.
 - Conservative dedicated-font symbol width budgeting at schedule time; no extra per-frame rendering. Optional 33 observed platform text labels map to semantic Unicode equivalents before width calculation; unknown labels are preserved. The one-film sample covered 293/311 bracket tokens, not a universal coverage claim.
-- Presentation-only BMP aliases for 1,437 supplementary emoji/symbols; default fonts, original text/cache and native subtitles remain untouched. Sony BRAVIA 9 / Kodi Maven 22 RC2: both originally missing emoji cases confirmed visually during 4K HEVC and Atmos playback; both three-tag samples also render correctly as equivalent Unicode glyphs, paused overlay screenshots match pixel-for-pixel, and the real device rollback manifest reconstructs the original font XML byte-for-byte. Host-only performance measurement and final release gates are documented.
+- Presentation-only BMP aliases for 1,437 supplementary emoji/symbols; default fonts, original text/cache and native subtitles remain untouched. Sony BRAVIA 9 / Kodi Maven 22 RC2: both originally missing emoji cases confirmed visually during 4K HEVC and Atmos playback; both three-tag samples also render correctly as equivalent Unicode glyphs, paused overlay screenshots match pixel-for-pixel, and the real device rollback manifest reconstructs the original font XML byte-for-byte. Host-only performance measurement is documented; candidate CI passed on four Python versions. The hardened first-install write path has automated coverage but was not repeated on physical hardware.
 - Independent review: verify the pinned font hash at runtime per changed file identity, add two punctuation width bounds, require restart after font change, and improve safe backup publication/write-failure cleanup.
-- 新增独立可选 OFL 单色表情字体，明确安装和逐字节回滚；默认皮肤字体不变。实机验证两条真实 emoji 弹幕成功，原字幕、4K 及 Atmos 保留；独立复审及最终候选版两组三连表情实机复测通过；发布 CI 和更广泛的设备性能验证待完成。
+- 新增独立可选 OFL 单色表情字体，明确安装和逐字节回滚；默认皮肤字体不变。实机验证两条真实 emoji 弹幕成功，原字幕、4K 及 Atmos 保留；独立复审及最终候选版两组三连表情实机复测通过；四组 Python CI 通过；加固后首次写入路径有自动测试覆盖，未重新进行实机首次安装；其他环境待验证。
 
 ## 0.2.7 — 2026-12-28 · preview
 - Fix: opening or dismissing the playback OSD or Danmu quick menu no longer freezes the overlay or holds the video clock. Only actual playback pause freezes active comments; existing seek and buffering handling is unchanged.
