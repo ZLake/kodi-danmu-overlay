@@ -355,3 +355,23 @@ msgstr "API connection test failed"
 msgctxt "#32442"
 msgid "API reachable; valid JSON search response received."
 msgstr "API reachable; valid JSON search response received."
+
+msgctxt "#32450"
+msgid "Install optional emoji font (Arctic Zephyr)"
+msgstr "Install optional emoji font (Arctic Zephyr)"
+
+msgctxt "#32451"
+msgid "Select the verified DanmuOverlayEmojiBMP.ttf"
+msgstr "Select the verified DanmuOverlayEmojiBMP.ttf"
+
+msgctxt "#32452"
+msgid "Font maintenance complete. Restart Kodi before using the optional font."
+msgstr "Font maintenance complete. Restart Kodi before using the optional font."
+
+msgctxt "#32453"
+msgid "Font maintenance refused. Stop video and verify font/skin backup."
+msgstr "Font maintenance refused. Stop video and verify font/skin backup."
+
+msgctxt "#32454"
+msgid "Restore original font configuration (Arctic Zephyr)"
+msgstr "Restore original font configuration (Arctic Zephyr)"

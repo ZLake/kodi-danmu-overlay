@@ -16,13 +16,15 @@ class DiagnosticsTests(unittest.TestCase):
         self.network=[]
         self.builtins=[]
         self.props="active"
+        self.font_pending=""
         addon=SimpleNamespace(getLocalizedString=lambda n:str(n),
                              getSetting=lambda k:{"api_url":"http://192.0.2.1:9321/example-token"}.get(k,""))
         dialog=SimpleNamespace(ok=lambda *a:self.messages.append(a),
                                notification=lambda *a:self.messages.append(a),yesno=lambda *_:True)
         xbmc=SimpleNamespace(Player=lambda:SimpleNamespace(isPlayingVideo=lambda:self.playing),
-                             executebuiltin=self.builtins.append)
-        xbmcgui=SimpleNamespace(Dialog=lambda:dialog,Window=lambda _:SimpleNamespace(getProperty=lambda _:self.props))
+                             executebuiltin=lambda *a:self.builtins.append(a))
+        xbmcgui=SimpleNamespace(Dialog=lambda:dialog,Window=lambda _:SimpleNamespace(getProperty=lambda key:self.font_pending if key=="DanmuOverlay.FontReloadPending" else self.props,
+                               clearProperty=lambda key:setattr(self,"font_pending","")))
         with patch.dict(sys.modules,dict(xbmc=xbmc,xbmcgui=xbmcgui,xbmcaddon=SimpleNamespace(Addon=lambda _:addon))):
             spec=importlib.util.spec_from_file_location("status_test_target",BASE/"status_tools.py")
             self.mod=importlib.util.module_from_spec(spec)
@@ -46,7 +48,13 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertEqual(len(self.network),1)
         self.assertEqual(self.messages[-1],("32411","32442"))
         self.mod.run("reload")
-        self.assertEqual(self.builtins,["ReloadSkin"])
+        self.assertEqual(self.builtins,[("ReloadSkin",)])
+
+    def test_font_reload_does_not_prematurely_clear_pending(self):
+        self.font_pending="1"
+        self.mod.run("reload")
+        self.assertEqual(self.builtins,[("ReloadSkin",)])
+        self.assertEqual(self.font_pending,"1")
 
     def test_refuses_to_display_unknown_error_details(self):
         def client(*args,**kwargs):

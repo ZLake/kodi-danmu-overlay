@@ -6,3 +6,5 @@
 - **LogVar / danmu_api**: tested third-party API backend and referenced official API and Docker deployment documentation (https://github.com/huangxd-/danmu_api). No server code, container image, service configuration or credentials bundled.
 - **CommentCoreLibrary**: public actual Bilibili comment fixtures and format documentation used for offline compatibility audits (https://github.com/jabbany/CommentCoreLibrary/tree/master/test). Parse results are aggregated; the original comment samples are not included in this repository or release.
 - Project maintainer: ZLake. The project retains the MIT license and upstream copyright notice.
+
+- **Noto Sans CJK SC and Noto Emoji**: optional separately packaged derivative under SIL OFL 1.1. Public pinned sources, exact hashes, original license files, build instructions and limitations are in [docs/EMOJI_FONT.md](docs/EMOJI_FONT.md). No original skin font is distributed; the CJK base and emoji font both come directly from upstream.
